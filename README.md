@@ -38,6 +38,20 @@ cp claude-agents-template/CLAUDE.md ~/.claude/CLAUDE.md  # cuidado: sobreescribe
 
 ## MCPs — Configuración
 
+### headroom — compresión de contexto (recomendado)
+
+```bash
+# Instala headroom: 15-20% menos tokens en coding agents
+uv python install 3.13
+uv tool install --python 3.13 "headroom-ai[all]"
+headroom mcp install --agent claude
+
+# Para sesiones con compresión completa:
+headroom wrap claude --memory --1m
+```
+
+headroom comprime automáticamente tool outputs, archivos, RAG e historial antes de que lleguen al LLM. Soporta `SharedContext` para handoffs comprimidos entre agentes CEO → leads → specialists.
+
 ### MCPs via CLI de Claude Code
 
 ```bash

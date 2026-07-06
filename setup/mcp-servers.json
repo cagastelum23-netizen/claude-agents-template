@@ -1,6 +1,13 @@
 {
   "_instrucciones": "Ejecuta cada comando de instalación. Los MCPs marcados como 'oauth' requieren autenticación en el navegador la primera vez.",
   "mcpServers": {
+    "headroom": {
+      "type": "stdio",
+      "command": "headroom",
+      "args": ["mcp", "serve"],
+      "_install": "uv python install 3.13 && uv tool install --python 3.13 'headroom-ai[all]' && headroom mcp install --agent claude",
+      "_uso": "Compresión de contexto para agentes IA. 15-20% menos tokens en coding agents. Comprime tool outputs, archivos, RAG y handoffs entre agentes."
+    },
     "markitdown": {
       "type": "stdio",
       "command": "uvx",
